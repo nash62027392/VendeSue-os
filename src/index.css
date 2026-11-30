@@ -56,12 +56,23 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+body.coin-cursor-enabled {
   cursor: none; /* Oculta cursor nativo para usar la moneda de 1 Sol */
 }
 
 /* Permitir clic interactivo */
-button, a, input, select, textarea {
+body.coin-cursor-enabled button,
+body.coin-cursor-enabled a,
+body.coin-cursor-enabled input,
+body.coin-cursor-enabled select,
+body.coin-cursor-enabled textarea {
   cursor: none;
+}
+
+button, a {
+  cursor: pointer;
 }
 
 #root {

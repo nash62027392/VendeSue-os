@@ -32,12 +32,12 @@ export const AboutSection = () => {
         </div>
 
         <h2 className="about-main-title">
-          ¿Qué es <span className="text-orange-gradient">VendeSueños</span> y cuál es su propósito?
+          ¿Qué es <span className="text-orange-gradient">Mi Venta, Mi Futuro</span> y cuál es su propósito?
         </h2>
 
         <p className="about-lead-paragraph">
           En las cálidas calles de <strong>Iquitos, Perú</strong>, cientos de hombres y mujeres se levantan a las 3:00 a.m. para preparar tacachos, pelar aguaje recién llegado del río y tejer artesanías con fibras del bosque. 
-          <strong> VendeSueños</strong> es la primera plataforma comunitaria que digitaliza y da voz a los vendedores ambulantes de nuestra ciudad, conectándolos con miles de compradores sin cobrarles ni un solo sol de comisión.
+          <strong> Mi Venta, Mi Futuro</strong> es la primera plataforma comunitaria que digitaliza y da voz a los vendedores ambulantes de nuestra ciudad, conectándolos con miles de compradores sin cobrarles ni un solo sol de comisión.
         </p>
 
         <div className="pillars-cards-grid">

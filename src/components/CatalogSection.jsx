@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { PRODUCTS_CATALOG } from '../data/vendesuenosData';
 
-export const CatalogSection = ({ onSelectVendor }) => {
+export const CatalogSection = ({ products = PRODUCTS_CATALOG, onSelectVendor }) => {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -14,7 +14,7 @@ export const CatalogSection = ({ onSelectVendor }) => {
     'Pescados y Parrilla'
   ];
 
-  const filteredProducts = PRODUCTS_CATALOG.filter((prod) => {
+  const filteredProducts = products.filter((prod) => {
     const matchesCategory = selectedCategory === 'Todos' || prod.category === selectedCategory;
     const matchesSearch =
       prod.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -26,7 +26,7 @@ export const CatalogSection = ({ onSelectVendor }) => {
 
   const generateWhatsAppLink = (product) => {
     const message = encodeURIComponent(
-      `¡Hola ${product.vendorName}! Vi su producto "${product.name}" (${product.priceFormatted}) en VendeSueños Iquitos y me gustaría comprarlo. ¿Dónde se encuentra ubicado hoy?`
+      `¡Hola ${product.vendorName}! Vi su producto "${product.name}" (${product.priceFormatted}) en Mi Venta, Mi Futuro Iquitos y me gustaría comprarlo. ¿Dónde se encuentra ubicado hoy?`
     );
     return `https://wa.me/${product.phone.replace(/[^0-9]/g, '')}?text=${message}`;
   };

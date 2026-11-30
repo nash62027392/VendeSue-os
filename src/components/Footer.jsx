@@ -9,7 +9,7 @@ export const Footer = ({ onNavigate }) => {
             <div className="footer-logo-row">
               <div className="footer-logo-icon">🏪</div>
               <div>
-                <h3 className="footer-brand-name">VendeSueños</h3>
+                <h3 className="footer-brand-name">Mi Venta, Mi Futuro</h3>
                 <span className="footer-brand-tag">VISIBILIDAD AMBULANTE · IQUITOS</span>
               </div>
             </div>
@@ -54,7 +54,7 @@ export const Footer = ({ onNavigate }) => {
         </div>
 
         <div className="footer-bottom-bar">
-          <p>© {new Date().getFullYear()} VendeSueños Iquitos · Cada puesto es un sueño. Ayudemos a que crezca.</p>
+          <p>© {new Date().getFullYear()} Mi Venta, Mi Futuro Iquitos · Cada puesto es un sueño. Ayudemos a que crezca.</p>
           <div className="footer-sub-links">
             <span>Comercio Justo</span>
             <span>·</span>

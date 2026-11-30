@@ -1,4 +1,4 @@
-// Base de datos de VendeSueños - Iquitos, Perú
+// Base de datos de Mi Venta, Mi Futuro - Iquitos, Perú
 export const VENDORS_DATA = [
   {
     id: "v-1",
@@ -7,8 +7,8 @@ export const VENDORS_DATA = [
     category: "Frutas Amazónicas",
     tagline: "22 años llevando el aguaje más cremoso de la selva a las familias loretanas.",
     boothName: "Carretilla 'El Maná del Aguaje'",
-    image: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80",
-    coverImage: "https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/hero-iquitos.jpg",
+    coverImage: "/images/aguaje-iquitos.jpg",
     zone: "Plaza de Armas / Jr. Próspero",
     locationDetail: "Jr. Próspero cuadra 4 con Morona (a media cuadra de la Plaza de Armas de Iquitos)",
     mapCoords: { x: 48, y: 38 }, // porcentaje sobre el mapa interactivo de Iquitos
@@ -32,8 +32,8 @@ export const VENDORS_DATA = [
     category: "Comida Típica Callejera",
     tagline: "El auténtico sabor del juane loretano envuelto en hoja de bijao al calor del río.",
     boothName: "Puesto Móvil 'El Sabor de la Selva'",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
-    coverImage: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/juane-iquitos.jpg",
+    coverImage: "/images/juane-iquitos.jpg",
     zone: "Boulevard / Malecón Tarapacá",
     locationDetail: "Malecón Tarapacá con Jr. Putumayo, frente a la vista panorámica del Río Itaya",
     mapCoords: { x: 62, y: 32 },
@@ -43,7 +43,7 @@ export const VENDORS_DATA = [
     rating: 5.0,
     reviewsCount: 210,
     verified: true,
-    story: `Aprendí la receta de mi abuela cocinera de Requena. Muchos piensan que el trabajo ambulante es fácil, pero nos levantamos a las 3:00 de la madrugada para lavar el arroz, dorar la gallina de chacra con palillo y sacha culantro, y atar cada hoja de bijao con soga de plátano. La sonrisa del cliente cuando abre el juane y sale ese vapor oloroso es el mejor pago del mundo. Con VendeSueños queremos que los turistas y vecinos nos ubiquen rápido sin intermediarios.`,
+    story: `Aprendí la receta de mi abuela cocinera de Requena. Muchos piensan que el trabajo ambulante es fácil, pero nos levantamos a las 3:00 de la madrugada para lavar el arroz, dorar la gallina de chacra con palillo y sacha culantro, y atar cada hoja de bijao con soga de plátano. La sonrisa del cliente cuando abre el juane y sale ese vapor oloroso es el mejor pago del mundo. Con Mi Venta, Mi Futuro queremos que los turistas y vecinos nos ubiquen rápido sin intermediarios.`,
     products: [
       { id: "p-4", name: "Juane Especial de Gallina de Chacra", price: "S/. 12.00", desc: "Presa entera de gallina criolla, huevo duro y aceituna en arroz aromatizado." },
       { id: "p-5", name: "Tacacho con Cecina Ahumada y Chorizo", price: "S/. 14.00", desc: "Dos bolas de plátano bellaco frito y machacado con manteca y cecina tierna." },
@@ -57,8 +57,8 @@ export const VENDORS_DATA = [
     category: "Artesanías Amazónicas",
     tagline: "Fibras de chambira tejidas con la sabiduría y magia de nuestras raíces ancestrales.",
     boothName: "Taller Rodante 'Manos de la Selva'",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
-    coverImage: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/chambira-iquitos.jpg",
+    coverImage: "/images/chambira-iquitos.jpg",
     zone: "Mercado de Belén / Venecia Loretana",
     locationDetail: "Entrada principal al Mercado de Belén, Jr. Ramírez Hurtado cuadra 8",
     mapCoords: { x: 54, y: 64 },
@@ -82,8 +82,8 @@ export const VENDORS_DATA = [
     category: "Bebidas y Refrescos Heladitos",
     tagline: "El alivio más frío contra el ardiente sol loretano con pura fruta recién exprimida.",
     boothName: "Triciclo 'El Oasis Charapa'",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
-    coverImage: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/camucamu-iquitos.jpg",
+    coverImage: "/images/camucamu-iquitos.jpg",
     zone: "Plaza 28 de Julio",
     locationDetail: "Plaza 28 de Julio, esquina con Jr. Bermúdez (cerca al monumento central)",
     mapCoords: { x: 34, y: 48 },
@@ -107,8 +107,8 @@ export const VENDORS_DATA = [
     category: "Pescados y Parrilla Amazónica",
     tagline: "Paiche, gamitana y suri asados con leña y amor a orillas del majestuoso Nanay.",
     boothName: "Parrilla Callejera 'El Rincón de Bellavista'",
-    image: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=800&q=80",
-    coverImage: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80",
+    image: "/images/paiche-iquitos.jpg",
+    coverImage: "/images/paiche-iquitos.jpg",
     zone: "Puerto Bellavista Nanay",
     locationDetail: "Embarcadero de Bellavista Nanay, puesto móvil 14 frente al malecón del río Nanay",
     mapCoords: { x: 22, y: 18 },
@@ -142,7 +142,7 @@ export const PRODUCTS_CATALOG = [
     phone: "+51984567890",
     isWeeklyStar: true,
     badge: "⭐ Producto de la Semana",
-    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
+    image: "/images/juane-iquitos.jpg",
     description: "Plato bandera de Iquitos envuelto en aromática hoja de bijao. Relleno con generosa presa de gallina criolla, huevo duro y aceituna con arroz al palillo."
   },
   {
@@ -157,7 +157,7 @@ export const PRODUCTS_CATALOG = [
     zone: "Jr. Próspero / Plaza de Armas",
     phone: "+51965123456",
     badge: "🔥 Más Pedido",
-    image: "https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?auto=format&fit=crop&w=800&q=80",
+    image: "/images/aguaje-iquitos.jpg",
     description: "Kilo de aguaje de primera calidad, suave, grasosito y dulce. Ideal para comer directo o preparar aguajina casera."
   },
   {
@@ -172,7 +172,7 @@ export const PRODUCTS_CATALOG = [
     zone: "Malecón Tarapacá",
     phone: "+51984567890",
     badge: "🔥 Calientito",
-    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+    image: "/images/juane-iquitos.jpg",
     description: "Dos sabrosas bolas de plátano verde machacado con chicharrón, acompañadas de cecina ahumada al carbón de leña."
   },
   {
@@ -187,7 +187,7 @@ export const PRODUCTS_CATALOG = [
     zone: "Plaza 28 de Julio",
     phone: "+51951890123",
     badge: "❄️ Anticalor",
-    image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
+    image: "/images/camucamu-iquitos.jpg",
     description: "El cítrico más potente de la Amazonía servido con abundante hielo picado para combatir los 35°C de Iquitos."
   },
   {
@@ -202,7 +202,7 @@ export const PRODUCTS_CATALOG = [
     zone: "Mercado de Belén",
     phone: "+51972345678",
     badge: "🎨 Hecho a Mano",
-    image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+    image: "/images/chambira-iquitos.jpg",
     description: "Bolso artesanal tejido con fibra natural de chambira teñida con plantas amazónicas. Duradero, ecológico y con diseños tradicionales."
   },
   {
@@ -217,7 +217,7 @@ export const PRODUCTS_CATALOG = [
     zone: "Bellavista Nanay",
     phone: "+51993456712",
     badge: "🐟 Especialidad",
-    image: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80",
+    image: "/images/paiche-iquitos.jpg",
     description: "El gigante de los ríos amazónicos cocido en sus propios jugos con hierbas de monte sobre carbón encendido."
   },
   {
@@ -232,7 +232,7 @@ export const PRODUCTS_CATALOG = [
     zone: "Mercado de Belén",
     phone: "+51972345678",
     badge: "🍀 Buena Suerte",
-    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",
+    image: "/images/chambira-iquitos.jpg",
     description: "Amuleto de protección ancestral contra la mala vibra, elaborado con semillas del bosque primario loretano."
   },
   {
@@ -247,7 +247,7 @@ export const PRODUCTS_CATALOG = [
     zone: "Plaza 28 de Julio",
     phone: "+51951890123",
     badge: "🍯 Tradicional",
-    image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80",
+    image: "/images/camucamu-iquitos.jpg",
     description: "Deliciosa bebida cremosa preparada con aguaje recién despulpado, canela y endulzada con panela de monte."
   }
 ];
@@ -259,11 +259,11 @@ export const WEEKLY_STAR_PRODUCT = {
   productName: "Juane Especial de Gallina de Chacra",
   originalPrice: "S/. 15.00",
   specialPrice: "S/. 12.00",
-  discountTag: "Ahorra S/. 3.00 con VendeSueños",
+  discountTag: "Ahorra S/. 3.00 con Mi Venta, Mi Futuro",
   vendorName: "Don Segundo Pizango",
   location: "Malecón Tarapacá (Boulevard de Iquitos)",
   badge: "Puesto Destacado de la Semana",
-  image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80",
+  image: "/images/juane-iquitos.jpg",
   vendorPhone: "+51984567890",
   storySnippet: "Don Segundo lleva 18 años sazonando juanes con sacha culantro fresco traído de Requena. Esta semana apoya a su puesto y disfruta del auténtico sabor loretano.",
   reviewsAverage: 5.0,
@@ -286,7 +286,7 @@ export const TIPS_DATA = {
     {
       icon: "📍",
       title: "Actualiza tu punto del día",
-      tip: "Si llueve y te trasladas bajo un techo o al portal de la plaza, avisa en tu estado de WhatsApp o en VendeSueños para que tus clientes fijos no te pierdan."
+      tip: "Si llueve y te trasladas bajo un techo o al portal de la plaza, avisa en tu estado de WhatsApp o en Mi Venta, Mi Futuro para que tus clientes fijos no te pierdan."
     },
     {
       icon: "💬",

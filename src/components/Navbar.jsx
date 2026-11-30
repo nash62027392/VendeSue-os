@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
 import { soundEngine } from '../utils/audioSynth';
 
-export const Navbar = ({ activeSection, onNavigate, onOpenLogin, user, onLogout }) => {
+export const Navbar = ({
+  activeSection,
+  onNavigate,
+  onOpenLogin,
+  onOpenProfile,
+  user,
+  onLogout,
+  isCoinCursorEnabled,
+  onToggleCoinCursor
+}) => {
   const [isMuted, setIsMuted] = useState(true);
 
   const toggleSound = () => {
@@ -32,7 +41,7 @@ export const Navbar = ({ activeSection, onNavigate, onOpenLogin, user, onLogout 
             </svg>
           </div>
           <div className="logo-text-block">
-            <span className="logo-title">VendeSueños</span>
+            <span className="logo-title">Mi Venta, Mi Futuro</span>
             <span className="logo-subtitle">VISIBILIDAD AMBULANTE</span>
           </div>
         </div>
@@ -50,8 +59,19 @@ export const Navbar = ({ activeSection, onNavigate, onOpenLogin, user, onLogout 
           ))}
         </nav>
 
-        {/* Acciones de la derecha: Botón de Música Mute + Botón Ingresar */}
+        {/* Acciones de la derecha: Botón Moneda + Botón de Música Mute + Botón Ingresar */}
         <div className="navbar-actions-right">
+          {/* Botón para activar / quitar la monedita del mouse */}
+          <button
+            type="button"
+            className={`audio-toggle-btn ${isCoinCursorEnabled ? 'playing' : ''}`}
+            onClick={onToggleCoinCursor}
+            title={isCoinCursorEnabled ? 'Quitar monedita del mouse' : 'Activar monedita de 1 Sol en el mouse'}
+          >
+            <span>{isCoinCursorEnabled ? '🪙' : '🖱️'}</span>
+            <span className="audio-label">{isCoinCursorEnabled ? 'Moneda ON' : 'Moneda OFF'}</span>
+          </button>
+
           {/* Botón de Música / Sonido Ambiental de la Amazonía */}
           <button
             type="button"
@@ -77,10 +97,18 @@ export const Navbar = ({ activeSection, onNavigate, onOpenLogin, user, onLogout 
           {/* Botón Ingresar / Perfil de usuario */}
           {user ? (
             <div className="user-profile-badge">
-              <span className="user-avatar-tag">
-                {user.type === 'vendedor' ? '🏪 Vendedor' : '🛍️ Comprador'}
-              </span>
-              <span className="user-name-label">{user.name}</span>
+              <button
+                type="button"
+                className="btn-open-my-profile"
+                onClick={onOpenProfile}
+                title="Abrir y editar mi perfil"
+              >
+                <span className="user-avatar-tag">
+                  {user.type === 'vendedor' ? '🏪 Mi Puesto' : user.isTourist ? '🧳 Turista' : '🛍️ Comprador'}
+                </span>
+                <span className="user-name-label">{user.name}</span>
+                <span className="edit-pill-tag">✏️ Perfil</span>
+              </button>
               <button className="btn-logout-small" onClick={onLogout} title="Cerrar sesión">
                 ✕
               </button>

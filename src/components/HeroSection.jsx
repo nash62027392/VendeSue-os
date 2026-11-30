@@ -14,7 +14,7 @@ export const HeroSection = ({ onOpenSellerLogin, onExploreCatalog, onGoToMap }) 
           </h1>
 
           <p className="hero-description-text">
-            VendeSueños conecta a vendedores ambulantes con compradores de su comunidad, impulsando el trabajo honesto y local con tecnología accesible.
+            Mi Venta, Mi Futuro conecta a vendedores ambulantes con compradores de su comunidad, impulsando el trabajo honesto y local con tecnología accesible.
           </p>
 
           <div className="hero-cta-buttons">
@@ -72,8 +72,8 @@ export const HeroSection = ({ onOpenSellerLogin, onExploreCatalog, onGoToMap }) 
           <div className="hero-card-frame">
             <div className="hero-image-scene">
               <img
-                src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80"
-                alt="Emprendedora ambulante de Iquitos"
+                src="/images/hero-iquitos.jpg"
+                alt="Emprendedora ambulante de Iquitos con su carretilla de aguaje"
                 className="hero-main-photo"
               />
               <div className="hero-photo-overlay">

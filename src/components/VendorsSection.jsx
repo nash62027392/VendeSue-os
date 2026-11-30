@@ -1,12 +1,17 @@
 import React, { useState } from 'react';
 import { VENDORS_DATA } from '../data/vendesuenosData';
 
-export const VendorsSection = ({ highlightedVendorId }) => {
+export const VendorsSection = ({
+  vendors = VENDORS_DATA,
+  highlightedVendorId,
+  favoriteVendorIds = [],
+  onToggleFavorite
+}) => {
   const [selectedVendorForModal, setSelectedVendorForModal] = useState(null);
 
   const generateVendorWALink = (vendor) => {
     const message = encodeURIComponent(
-      `¡Hola ${vendor.name} (${vendor.alias})! Vi su puesto ambulante "${vendor.boothName}" en VendeSueños Iquitos. ¿En qué punto exacto se encuentra hoy y qué productos tiene listos?`
+      `¡Hola ${vendor.name} (${vendor.alias})! Vi su puesto ambulante "${vendor.boothName}" en Mi Venta, Mi Futuro Iquitos. ¿En qué punto exacto se encuentra hoy y qué productos tiene listos?`
     );
     return `https://wa.me/${vendor.phone.replace(/[^0-9]/g, '')}?text=${message}`;
   };
@@ -26,8 +31,9 @@ export const VendorsSection = ({ highlightedVendorId }) => {
 
         {/* Lista de Perfiles de Vendedores */}
         <div className="vendors-profiles-grid">
-          {VENDORS_DATA.map((vendor) => {
+          {vendors.map((vendor) => {
             const isHighlighted = highlightedVendorId === vendor.id;
+            const isFavorite = favoriteVendorIds.includes(vendor.id);
 
             return (
               <div
@@ -121,6 +127,17 @@ export const VendorsSection = ({ highlightedVendorId }) => {
                     >
                       📖 Leer su historia
                     </button>
+
+                    {onToggleFavorite && (
+                      <button
+                        type="button"
+                        className={`btn-favorite-vendor ${isFavorite ? 'is-fav' : ''}`}
+                        onClick={() => onToggleFavorite(vendor.id)}
+                        title={isFavorite ? 'Quitar de favoritos' : 'Guardar en mis favoritos'}
+                      >
+                        {isFavorite ? '❤️' : '🤍'}
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

@@ -142,7 +142,7 @@ export const DynamicsSection = ({ onSelectVendor }) => {
         <div className="section-title-centered">
           <span className="section-kicker-badge">🎉 Dinámicas y Participación</span>
           <h2 className="section-title-large">
-            Vive la Experiencia <span className="text-orange-gradient">VendeSueños</span>
+            Vive la Experiencia <span className="text-orange-gradient">Mi Venta, Mi Futuro</span>
           </h2>
           <p className="section-lead-subtitle">
             Juega en la ruleta, descubre el producto de la semana, encuentra tu antojo ideal y deja palabras de aliento a los trabajadores ambulantes.
@@ -181,7 +181,7 @@ export const DynamicsSection = ({ onSelectVendor }) => {
 
               <div className="weekly-card-actions">
                 <a
-                  href={`https://wa.me/${WEEKLY_STAR_PRODUCT.vendorPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('¡Hola Don Segundo! Vi el Producto de la Semana en VendeSueños y quiero pedir el Juane Especial con la promo de S/. 12.00.')}`}
+                  href={`https://wa.me/${WEEKLY_STAR_PRODUCT.vendorPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('¡Hola Don Segundo! Vi el Producto de la Semana en Mi Venta, Mi Futuro y quiero pedir el Juane Especial con la promo de S/. 12.00.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-weekly-order-wa"
@@ -329,7 +329,7 @@ export const DynamicsSection = ({ onSelectVendor }) => {
 
                   <div className="match-actions">
                     <a
-                      href={`https://wa.me/${quizRecommendation.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('¡Hola! El test de VendeSueños me recomendó tu puesto. ¿Tienes disponibles tus productos ahora?')}`}
+                      href={`https://wa.me/${quizRecommendation.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('¡Hola! El test de Mi Venta, Mi Futuro me recomendó tu puesto. ¿Tienes disponibles tus productos ahora?')}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-match-wa"

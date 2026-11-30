@@ -15,8 +15,20 @@ export const LoginModal = ({ isOpen, onClose, onLoginSuccess, initialType = 'ven
   const [buyerName, setBuyerName] = useState('');
   const [buyerPhone, setBuyerPhone] = useState('');
   const [buyerFavorite, setBuyerFavorite] = useState('');
+  const [isTourist, setIsTourist] = useState(false);
+  const [stayZone, setStayZone] = useState('Plaza de Armas');
 
   if (!isOpen) return null;
+
+  const ZONE_COORDS = {
+    'Plaza de Armas': { x: 47, y: 38 },
+    'Boulevard / Malecón Tarapacá': { x: 63, y: 32 },
+    'Mercado de Belén': { x: 54, y: 64 },
+    'Plaza 28 de Julio': { x: 34, y: 49 },
+    'Puerto Bellavista Nanay': { x: 22, y: 18 },
+    'San Juan Bautista': { x: 18, y: 66 },
+    'Punchana': { x: 38, y: 24 }
+  };
 
   const handleSellerSubmit = (e) => {
     e.preventDefault();
@@ -24,10 +36,18 @@ export const LoginModal = ({ isOpen, onClose, onLoginSuccess, initialType = 'ven
 
     const userObj = {
       type: 'vendedor',
+      vendorId: `v-user-${Date.now()}`,
       name: sellerName.trim(),
       booth: sellerBooth.trim(),
+      alias: 'Emprendedor Loretano',
+      category: 'Comida Típica Callejera',
       phone: sellerPhone.trim() || '+51 965 000 000',
       zone: sellerZone,
+      locationDetail: `${sellerZone}, Iquitos`,
+      hours: '8:00 AM - 6:00 PM',
+      paymentMethods: ['Yape', 'Efectivo'],
+      mapCoords: ZONE_COORDS[sellerZone] || { x: 47, y: 38 },
+      avatar: '/images/hero-iquitos.jpg',
       products: sellerProducts.trim()
     };
 
@@ -44,7 +64,10 @@ export const LoginModal = ({ isOpen, onClose, onLoginSuccess, initialType = 'ven
       type: 'comprador',
       name: buyerName.trim(),
       phone: buyerPhone.trim(),
-      favorite: buyerFavorite.trim()
+      favorite: buyerFavorite.trim(),
+      isTourist,
+      stayZone,
+      avatar: '/images/camucamu-iquitos.jpg'
     };
 
     soundEngine.playCoinChime();
@@ -61,7 +84,7 @@ export const LoginModal = ({ isOpen, onClose, onLoginSuccess, initialType = 'ven
           <div className="login-logo-circle">
             <span>🏪</span>
           </div>
-          <h2 className="login-modal-title">Bienvenido a VendeSueños</h2>
+          <h2 className="login-modal-title">Bienvenido a Mi Venta, Mi Futuro</h2>
           <p className="login-modal-subtitle">Conectando a los ambulantes y familias de Iquitos, Loreto</p>
         </div>
 
@@ -198,8 +221,36 @@ export const LoginModal = ({ isOpen, onClose, onLoginSuccess, initialType = 'ven
               />
             </div>
 
+            <div className="form-group-custom">
+              <label>¿En qué zona o plaza de Iquitos te encuentras?</label>
+              <select
+                value={stayZone}
+                onChange={(e) => setStayZone(e.target.value)}
+                className="select-custom"
+              >
+                <option value="Plaza de Armas">Plaza de Armas (Centro)</option>
+                <option value="Boulevard / Malecón Tarapacá">Boulevard / Malecón Tarapacá</option>
+                <option value="Plaza 28 de Julio">Plaza 28 de Julio</option>
+                <option value="Mercado de Belén">Mercado de Belén</option>
+                <option value="Puerto Bellavista Nanay">Puerto Bellavista Nanay</option>
+                <option value="San Juan Bautista">San Juan Bautista</option>
+                <option value="Punchana">Punchana</option>
+              </select>
+            </div>
+
+            <div className="tourist-checkbox-box">
+              <label className="tourist-toggle-label">
+                <input
+                  type="checkbox"
+                  checked={isTourist}
+                  onChange={(e) => setIsTourist(e.target.checked)}
+                />
+                <span>🧳 <strong>Soy turista / visitante en Iquitos</strong> (ver rutas en el mapa)</span>
+              </label>
+            </div>
+
             <button type="submit" className="btn-submit-login-orange">
-              🛍️ Ingresar como Comprador
+              🛍️ Ingresar como {isTourist ? 'Turista / Comprador' : 'Comprador'}
             </button>
           </form>
         )}
