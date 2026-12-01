@@ -7,6 +7,7 @@ import {
   VENDORS_DATA
 } from '../data/vendesuenosData';
 import { soundEngine } from '../utils/audioSynth';
+import { MobileCarousel, MobileExpandableText } from './MobileUI';
 
 export const DynamicsSection = ({ onSelectVendor }) => {
   // 1. Estado de la Ruleta
@@ -170,9 +171,13 @@ export const DynamicsSection = ({ onSelectVendor }) => {
                 <span className="weekly-discount-pill">{WEEKLY_STAR_PRODUCT.discountTag}</span>
               </div>
 
-              <p className="weekly-story-text">
-                {WEEKLY_STAR_PRODUCT.storySnippet}
-              </p>
+              <MobileExpandableText
+                className="weekly-story-text"
+                title={WEEKLY_STAR_PRODUCT.title}
+                subtitle={WEEKLY_STAR_PRODUCT.location}
+                maxLength={95}
+                text={WEEKLY_STAR_PRODUCT.storySnippet}
+              />
 
               <div className="weekly-card-meta">
                 <span>📍 {WEEKLY_STAR_PRODUCT.location}</span>
@@ -428,7 +433,7 @@ export const DynamicsSection = ({ onSelectVendor }) => {
             )}
 
             {/* Mosaico de Notas Adhesivas */}
-            <div className="sticky-notes-mosaic">
+            <MobileCarousel className="sticky-notes-mosaic" itemCount={supportNotes.length}>
               {supportNotes.map((note) => (
                 <div
                   key={note.id}
@@ -437,7 +442,15 @@ export const DynamicsSection = ({ onSelectVendor }) => {
                 >
                   <div className="note-pin-tack">📌</div>
                   <span className="note-target-tag">{note.target}</span>
-                  <p className="note-body-text">"{note.message}"</p>
+                  <MobileExpandableText
+                    className="note-body-text"
+                    title={note.target}
+                    subtitle={`De: ${note.author}`}
+                    maxLength={85}
+                    text={note.message}
+                  >
+                    "{note.message}"
+                  </MobileExpandableText>
                   <div className="note-footer-meta">
                     <strong className="note-author">{note.author}</strong>
                     <button
@@ -450,7 +463,7 @@ export const DynamicsSection = ({ onSelectVendor }) => {
                   </div>
                 </div>
               ))}
-            </div>
+            </MobileCarousel>
           </div>
 
           {/* Encuesta Comunitaria en Vivo */}

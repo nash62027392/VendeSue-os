@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PRODUCTS_CATALOG } from '../data/vendesuenosData';
+import { MobileCarousel, MobileExpandableText } from './MobileUI';
 
 export const CatalogSection = ({ products = PRODUCTS_CATALOG, onSelectVendor }) => {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
@@ -75,7 +76,7 @@ export const CatalogSection = ({ products = PRODUCTS_CATALOG, onSelectVendor }) 
         </div>
 
         {/* Grilla de Productos */}
-        <div className="products-grid-container">
+        <MobileCarousel className="products-grid-container" itemCount={filteredProducts.length}>
           {filteredProducts.length > 0 ? (
             filteredProducts.map((product) => (
               <div key={product.id} className="product-item-card">
@@ -94,7 +95,13 @@ export const CatalogSection = ({ products = PRODUCTS_CATALOG, onSelectVendor }) 
                   </div>
 
                   <h3 className="product-name-heading">{product.name}</h3>
-                  <p className="product-description-snippet">{product.description}</p>
+                  <MobileExpandableText
+                    className="product-description-snippet"
+                    title={product.name}
+                    subtitle={`${product.vendorName} · ${product.priceFormatted}`}
+                    maxLength={85}
+                    text={product.description}
+                  />
 
                   <div className="product-vendor-meta">
                     <div className="vendor-avatar-pill">
@@ -139,7 +146,7 @@ export const CatalogSection = ({ products = PRODUCTS_CATALOG, onSelectVendor }) 
               </button>
             </div>
           )}
-        </div>
+        </MobileCarousel>
       </div>
     </section>
   );

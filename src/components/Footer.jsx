@@ -1,4 +1,5 @@
 import React from 'react';
+import { MobileExpandableText } from './MobileUI';
 
 export const Footer = ({ onNavigate }) => {
   return (
@@ -13,9 +14,13 @@ export const Footer = ({ onNavigate }) => {
                 <span className="footer-brand-tag">VISIBILIDAD AMBULANTE · IQUITOS</span>
               </div>
             </div>
-            <p className="footer-about-text">
-              Plataforma comunitaria dedicada a revalorar, apoyar y conectar a los vendedores ambulantes de Iquitos, Loreto, con tecnología libre, gratuita y solidaria.
-            </p>
+            <MobileExpandableText
+              className="footer-about-text"
+              title="Mi Venta, Mi Futuro"
+              subtitle="Visibilidad Ambulante · Iquitos"
+              maxLength={95}
+              text="Plataforma comunitaria dedicada a revalorar, apoyar y conectar a los vendedores ambulantes de Iquitos, Loreto, con tecnología libre, gratuita y solidaria."
+            />
             <div className="footer-peru-flag">
               <span>🇵🇪 Hecho con orgullo loretano en la Amazonía Peruana</span>
             </div>

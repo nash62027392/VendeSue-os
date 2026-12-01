@@ -1,4 +1,5 @@
 import React from 'react';
+import { MobileCarousel, MobileExpandableText } from './MobileUI';
 
 export const AboutSection = () => {
   const pillars = [
@@ -35,20 +36,32 @@ export const AboutSection = () => {
           ¿Qué es <span className="text-orange-gradient">Mi Venta, Mi Futuro</span> y cuál es su propósito?
         </h2>
 
-        <p className="about-lead-paragraph">
+        <MobileExpandableText
+          className="about-lead-paragraph"
+          title="¿Qué es Mi Venta, Mi Futuro?"
+          subtitle="Identidad Amazónica y Solidaria"
+          maxLength={120}
+          text="En las cálidas calles de Iquitos, Perú, cientos de hombres y mujeres se levantan a las 3:00 a.m. para preparar tacachos, pelar aguaje recién llegado del río y tejer artesanías con fibras del bosque. Mi Venta, Mi Futuro es la primera plataforma comunitaria que digitaliza y da voz a los vendedores ambulantes de nuestra ciudad, conectándolos con miles de compradores sin cobrarles ni un solo sol de comisión."
+        >
           En las cálidas calles de <strong>Iquitos, Perú</strong>, cientos de hombres y mujeres se levantan a las 3:00 a.m. para preparar tacachos, pelar aguaje recién llegado del río y tejer artesanías con fibras del bosque. 
           <strong> Mi Venta, Mi Futuro</strong> es la primera plataforma comunitaria que digitaliza y da voz a los vendedores ambulantes de nuestra ciudad, conectándolos con miles de compradores sin cobrarles ni un solo sol de comisión.
-        </p>
+        </MobileExpandableText>
 
-        <div className="pillars-cards-grid">
+        <MobileCarousel className="pillars-cards-grid" itemCount={pillars.length}>
           {pillars.map((pillar, idx) => (
             <div key={idx} className="pillar-feature-card">
               <div className="pillar-icon-box">{pillar.icon}</div>
               <h3 className="pillar-title">{pillar.title}</h3>
-              <p className="pillar-desc">{pillar.desc}</p>
+              <MobileExpandableText
+                className="pillar-desc"
+                title={pillar.title}
+                subtitle="Propósito de Mi Venta, Mi Futuro"
+                maxLength={95}
+                text={pillar.desc}
+              />
             </div>
           ))}
-        </div>
+        </MobileCarousel>
 
         {/* Banner de impacto en Loreto */}
         <div className="loreto-impact-strip">

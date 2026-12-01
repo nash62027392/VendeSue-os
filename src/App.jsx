@@ -12,6 +12,7 @@ import { StoriesAndTipsSection } from './components/StoriesAndTipsSection';
 import { Footer } from './components/Footer';
 import { LoginModal } from './components/LoginModal';
 import { ProfileModal } from './components/ProfileModal';
+import { MobileTextModalProvider } from './components/MobileUI';
 import './App.css';
 
 const STORAGE_KEY_USER = 'vendesuenos_user_v1';
@@ -299,7 +300,8 @@ export default function App() {
   };
 
   return (
-    <div className="vendesuenos-app">
+    <MobileTextModalProvider>
+      <div className="vendesuenos-app">
       {/* 1. Cursor de Moneda de 1 Sol Peruano + lluvia estelar de platita */}
       {isCoinCursorEnabled && <CoinCursor />}
 
@@ -400,6 +402,7 @@ export default function App() {
           <button className="toast-close-btn" onClick={() => setToastMessage(null)}>✕</button>
         </div>
       )}
-    </div>
+      </div>
+    </MobileTextModalProvider>
   );
 }

@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import { TIPS_DATA, VENDORS_DATA } from '../data/vendesuenosData';
+import { MobileCarousel, MobileExpandableText } from './MobileUI';
 
 export const StoriesAndTipsSection = ({ onSelectVendor }) => {
   const [activeTab, setActiveTab] = useState('vendedores'); // 'vendedores' o 'compradores'
+  const featuredStories = VENDORS_DATA.slice(0, 3);
+  const activeTips = activeTab === 'vendedores' ? TIPS_DATA.vendors : TIPS_DATA.buyers;
 
   return (
     <section id="historias" className="stories-tips-vendesuenos-section">
@@ -18,8 +21,8 @@ export const StoriesAndTipsSection = ({ onSelectVendor }) => {
           </p>
         </div>
 
-        <div className="stories-cards-showcase">
-          {VENDORS_DATA.slice(0, 3).map((vendor) => (
+        <MobileCarousel className="stories-cards-showcase" itemCount={featuredStories.length}>
+          {featuredStories.map((vendor) => (
             <div key={vendor.id} className="story-showcase-card">
               <div className="story-card-image-box">
                 <img src={vendor.image} alt={vendor.name} className="story-card-img" />
@@ -29,9 +32,15 @@ export const StoriesAndTipsSection = ({ onSelectVendor }) => {
               <div className="story-card-content">
                 <span className="story-kicker-tag">{vendor.alias}</span>
                 <h3 className="story-vendor-title">{vendor.name}</h3>
-                <p className="story-excerpt">
+                <MobileExpandableText
+                  className="story-excerpt"
+                  title={vendor.name}
+                  subtitle={`${vendor.alias} · ${vendor.zone}`}
+                  maxLength={95}
+                  text={vendor.story}
+                >
                   "{vendor.story.slice(0, 180)}..."
-                </p>
+                </MobileExpandableText>
 
                 <div className="story-footer-action">
                   <button
@@ -45,7 +54,7 @@ export const StoriesAndTipsSection = ({ onSelectVendor }) => {
               </div>
             </div>
           ))}
-        </div>
+        </MobileCarousel>
 
         {/* Parte 2: Consejos Sencillos (para vendedores y compradores) */}
         <div className="tips-section-wrapper mt-12">
@@ -76,23 +85,21 @@ export const StoriesAndTipsSection = ({ onSelectVendor }) => {
             </button>
           </div>
 
-          <div className="tips-cards-grid">
-            {activeTab === 'vendedores'
-              ? TIPS_DATA.vendors.map((item, idx) => (
-                  <div key={idx} className="tip-box-card">
-                    <span className="tip-icon-large">{item.icon}</span>
-                    <h4 className="tip-title">{item.title}</h4>
-                    <p className="tip-description">{item.tip}</p>
-                  </div>
-                ))
-              : TIPS_DATA.buyers.map((item, idx) => (
-                  <div key={idx} className="tip-box-card">
-                    <span className="tip-icon-large">{item.icon}</span>
-                    <h4 className="tip-title">{item.title}</h4>
-                    <p className="tip-description">{item.tip}</p>
-                  </div>
-                ))}
-          </div>
+          <MobileCarousel className="tips-cards-grid" itemCount={activeTips.length}>
+            {activeTips.map((item, idx) => (
+              <div key={idx} className="tip-box-card">
+                <span className="tip-icon-large">{item.icon}</span>
+                <h4 className="tip-title">{item.title}</h4>
+                <MobileExpandableText
+                  className="tip-description"
+                  title={item.title}
+                  subtitle={activeTab === 'vendedores' ? 'Consejo para Vendedores' : 'Consejo para Compradores'}
+                  maxLength={90}
+                  text={item.tip}
+                />
+              </div>
+            ))}
+          </MobileCarousel>
         </div>
       </div>
     </section>

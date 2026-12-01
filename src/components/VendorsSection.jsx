@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { VENDORS_DATA } from '../data/vendesuenosData';
+import { MobileCarousel, MobileExpandableText } from './MobileUI';
 
 export const VendorsSection = ({
   vendors = VENDORS_DATA,
@@ -30,7 +31,7 @@ export const VendorsSection = ({
         </div>
 
         {/* Lista de Perfiles de Vendedores */}
-        <div className="vendors-profiles-grid">
+        <MobileCarousel className="vendors-profiles-grid" itemCount={vendors.length}>
           {vendors.map((vendor) => {
             const isHighlighted = highlightedVendorId === vendor.id;
             const isFavorite = favoriteVendorIds.includes(vendor.id);
@@ -61,9 +62,15 @@ export const VendorsSection = ({
                     <p className="vendor-booth-name">🏪 {vendor.boothName}</p>
                   </div>
 
-                  <p className="vendor-tagline-quote">
+                  <MobileExpandableText
+                    className="vendor-tagline-quote"
+                    title={vendor.name}
+                    subtitle={vendor.boothName}
+                    maxLength={70}
+                    text={vendor.tagline}
+                  >
                     "{vendor.tagline}"
-                  </p>
+                  </MobileExpandableText>
 
                   {/* Dónde puedo encontrarlo */}
                   <div className="vendor-info-box">
@@ -143,7 +150,7 @@ export const VendorsSection = ({
               </div>
             );
           })}
-        </div>
+        </MobileCarousel>
       </div>
 
       {/* Modal con Historia Completa del Vendedor */}
