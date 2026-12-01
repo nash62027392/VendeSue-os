@@ -1,113 +1,80 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { soundEngine } from '../utils/audioSynth';
 
+const PARTICLE_SYMBOLS = ['🪙', 'S/.', '💰', '✨', '🪙', 'S/. 1', '✨', '🪙'];
+const MAX_PARTICLES = 45;
+const SPAWN_INTERVAL_MS = 28;
+const MIN_SPAWN_DIST_SQ = 36; // 6px minimum movement between trail spawns
+const SPRITE_SIZE = 44;
+
+/**
+ * Pre-render particle glyphs onto tiny offscreen canvases once so the frame
+ * loop only needs fast drawImage calls instead of fillText + shadowBlur.
+ */
+function buildSymbolSprites() {
+  const sprites = new Map();
+  const half = SPRITE_SIZE / 2;
+
+  for (const symbol of new Set(PARTICLE_SYMBOLS)) {
+    const offscreen = document.createElement('canvas');
+    offscreen.width = SPRITE_SIZE;
+    offscreen.height = SPRITE_SIZE;
+    const octx = offscreen.getContext('2d');
+    octx.textAlign = 'center';
+    octx.textBaseline = 'middle';
+
+    if (symbol.includes('S/.')) {
+      octx.font = 'bold 13px Inter, sans-serif';
+      octx.fillStyle = '#f59e0b';
+      octx.shadowColor = 'rgba(234, 88, 12, 0.55)';
+      octx.shadowBlur = 5;
+      octx.fillText(symbol, half, half);
+    } else {
+      octx.font = '15px sans-serif';
+      octx.fillText(symbol, half, half);
+    }
+
+    sprites.set(symbol, offscreen);
+  }
+
+  return sprites;
+}
+
 export const CoinCursor = () => {
-  const [pos, setPos] = useState({ x: -100, y: -100 });
-  const [isPointer, setIsPointer] = useState(false);
-  const [isActive, setIsActive] = useState(false);
-  const particlesRef = useRef([]);
+  const cursorRef = useRef(null);
   const canvasRef = useRef(null);
+  const particlesRef = useRef([]);
   const lastChimeRef = useRef(0);
 
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      setPos({ x: e.clientX, y: e.clientY });
-
-      // Detectar si está sobre botón o enlace
-      const target = e.target;
-      const isClickable =
-        target.closest('button') ||
-        target.closest('a') ||
-        target.closest('input') ||
-        target.closest('.clickable') ||
-        target.tagName === 'BUTTON' ||
-        target.tagName === 'A';
-      setIsPointer(Boolean(isClickable));
-
-      // Generar partículas tipo "estrella fugaz de platita"
-      createParticles(e.clientX, e.clientY);
-
-      // Sonido esporádico suave de moneda al mover rápido
-      const now = Date.now();
-      if (now - lastChimeRef.current > 1200 && soundEngine.isPlaying) {
-        soundEngine.playCoinChime();
-        lastChimeRef.current = now;
-      }
-    };
-
-    const handleMouseDown = (e) => {
-      setIsActive(true);
-      // Ráfaga extra de monedas al hacer clic
-      for (let i = 0; i < 8; i++) {
-        createParticle(e.clientX, e.clientY, true);
-      }
-      if (soundEngine.isPlaying) {
-        soundEngine.playCoinChime();
-      }
-    };
-
-    const handleMouseUp = () => setIsActive(false);
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('mouseup', handleMouseUp);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mousedown', handleMouseDown);
-      window.removeEventListener('mouseup', handleMouseUp);
-    };
-  }, []);
-
-  const symbols = ['🪙', 'S/.', '💰', '✨', '🪙', 'S/. 1', '✨', '🪙'];
-
-  const createParticle = (x, y, isBurst = false) => {
-    const angle = Math.random() * Math.PI * 2;
-    const speed = isBurst ? Math.random() * 4 + 2 : Math.random() * 2 + 0.5;
-    const symbol = symbols[Math.floor(Math.random() * symbols.length)];
-
-    particlesRef.current.push({
-      x: x + (Math.random() * 10 - 5),
-      y: y + (Math.random() * 10 - 5),
-      vx: Math.cos(angle) * speed + (Math.random() * 1 - 0.5),
-      vy: Math.sin(angle) * speed + 1.2, // gravedad hacia abajo
-      alpha: 1,
-      scale: isBurst ? Math.random() * 0.6 + 0.8 : Math.random() * 0.4 + 0.6,
-      rotation: Math.random() * 360,
-      rotationSpeed: (Math.random() - 0.5) * 8,
-      symbol,
-      isText: symbol.includes('S/.'),
-      life: isBurst ? 45 : 30
-    });
-  };
-
-  const createParticles = (x, y) => {
-    // 2 a 3 partículas por cada movimiento suave
-    const count = Math.random() > 0.4 ? 2 : 1;
-    for (let i = 0; i < count; i++) {
-      createParticle(x, y, false);
-    }
-  };
-
-  // Canvas loop para renderizar la lluvia de monedas y símbolos de dinero
-  useEffect(() => {
+    const cursorEl = cursorRef.current;
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!cursorEl || !canvas) return;
+
     const ctx = canvas.getContext('2d');
-    let animationFrameId;
+    const sprites = buildSymbolSprites();
+    const halfSprite = SPRITE_SIZE / 2;
+
+    let animationFrameId = null;
+    let lastTarget = null;
+    let lastSpawnTime = 0;
+    let lastSpawnX = -1000;
+    let lastSpawnY = -1000;
+    let isPointer = false;
 
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
 
     const render = () => {
+      const particles = particlesRef.current;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      for (let i = particlesRef.current.length - 1; i >= 0; i--) {
-        const p = particlesRef.current[i];
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
         p.vy += 0.08; // gravedad suave
@@ -115,38 +82,127 @@ export const CoinCursor = () => {
         p.alpha -= 1 / p.life;
 
         if (p.alpha <= 0) {
-          particlesRef.current.splice(i, 1);
+          particles[i] = particles[particles.length - 1];
+          particles.pop();
           continue;
         }
 
         ctx.save();
-        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.globalAlpha = p.alpha;
         ctx.translate(p.x, p.y);
         ctx.rotate((p.rotation * Math.PI) / 180);
-        ctx.scale(p.scale, p.scale);
-
-        if (p.isText) {
-          ctx.font = 'bold 13px Inter, sans-serif';
-          ctx.fillStyle = '#f59e0b';
-          ctx.shadowColor = 'rgba(234, 88, 12, 0.6)';
-          ctx.shadowBlur = 6;
-          ctx.fillText(p.symbol, -10, 4);
-        } else {
-          ctx.font = '15px sans-serif';
-          ctx.fillText(p.symbol, -8, 6);
+        if (p.scale !== 1) {
+          ctx.scale(p.scale, p.scale);
         }
-
+        ctx.drawImage(p.sprite, -halfSprite, -halfSprite);
         ctx.restore();
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      if (particles.length > 0) {
+        animationFrameId = requestAnimationFrame(render);
+      } else {
+        animationFrameId = null;
+      }
     };
 
-    render();
+    const ensureRenderLoop = () => {
+      if (animationFrameId === null) {
+        animationFrameId = requestAnimationFrame(render);
+      }
+    };
+
+    const spawnParticle = (x, y, isBurst = false) => {
+      const particles = particlesRef.current;
+      if (particles.length >= MAX_PARTICLES) {
+        if (!isBurst) return;
+        particles.shift();
+      }
+
+      const angle = Math.random() * Math.PI * 2;
+      const speed = isBurst ? Math.random() * 4 + 2 : Math.random() * 2 + 0.5;
+      const symbol = PARTICLE_SYMBOLS[Math.floor(Math.random() * PARTICLE_SYMBOLS.length)];
+
+      particles.push({
+        x: x + (Math.random() * 10 - 5),
+        y: y + (Math.random() * 10 - 5),
+        vx: Math.cos(angle) * speed + (Math.random() * 1 - 0.5),
+        vy: Math.sin(angle) * speed + 1.2,
+        alpha: 1,
+        scale: isBurst ? Math.random() * 0.6 + 0.8 : Math.random() * 0.4 + 0.6,
+        rotation: Math.random() * 360,
+        rotationSpeed: (Math.random() - 0.5) * 8,
+        sprite: sprites.get(symbol),
+        life: isBurst ? 45 : 30
+      });
+    };
+
+    const handleMouseMove = (e) => {
+      // Actualiza el DOM directamente sin re-renderizar React para evitar lag
+      cursorEl.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+
+      const target = e.target;
+      if (target !== lastTarget) {
+        lastTarget = target;
+        const clickable =
+          target instanceof Element &&
+          Boolean(target.closest('button, a, input, select, textarea, .clickable'));
+        if (clickable !== isPointer) {
+          isPointer = clickable;
+          cursorEl.classList.toggle('is-pointer', clickable);
+        }
+      }
+
+      const now = performance.now();
+      const dx = e.clientX - lastSpawnX;
+      const dy = e.clientY - lastSpawnY;
+      if (now - lastSpawnTime >= SPAWN_INTERVAL_MS && dx * dx + dy * dy >= MIN_SPAWN_DIST_SQ) {
+        lastSpawnTime = now;
+        lastSpawnX = e.clientX;
+        lastSpawnY = e.clientY;
+        const count = Math.random() > 0.4 ? 2 : 1;
+        for (let i = 0; i < count; i++) {
+          spawnParticle(e.clientX, e.clientY, false);
+        }
+        ensureRenderLoop();
+      }
+
+      // Sonido esporádico suave de moneda al mover rápido
+      if (soundEngine.isPlaying) {
+        const wallNow = Date.now();
+        if (wallNow - lastChimeRef.current > 1200) {
+          soundEngine.playCoinChime();
+          lastChimeRef.current = wallNow;
+        }
+      }
+    };
+
+    const handleMouseDown = (e) => {
+      cursorEl.classList.add('is-active');
+      for (let i = 0; i < 8; i++) {
+        spawnParticle(e.clientX, e.clientY, true);
+      }
+      ensureRenderLoop();
+      if (soundEngine.isPlaying) {
+        soundEngine.playCoinChime();
+      }
+    };
+
+    const handleMouseUp = () => {
+      cursorEl.classList.remove('is-active');
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mousedown', handleMouseDown, { passive: true });
+    window.addEventListener('mouseup', handleMouseUp, { passive: true });
 
     return () => {
       window.removeEventListener('resize', resize);
-      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mousedown', handleMouseDown);
+      window.removeEventListener('mouseup', handleMouseUp);
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+      }
     };
   }, []);
 
@@ -169,9 +225,10 @@ export const CoinCursor = () => {
 
       {/* Cursor personalizado de Moneda de 1 Sol Peruano */}
       <div
-        className={`custom-coin-cursor ${isPointer ? 'is-pointer' : ''} ${isActive ? 'is-active' : ''}`}
+        ref={cursorRef}
+        className="custom-coin-cursor"
         style={{
-          transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`
+          transform: 'translate3d(-100px, -100px, 0)'
         }}
       >
         <svg
@@ -191,13 +248,10 @@ export const CoinCursor = () => {
               <stop offset="50%" stopColor="#D97706" />
               <stop offset="100%" stopColor="#78350F" />
             </linearGradient>
-            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#ea580c" floodOpacity="0.45" />
-            </filter>
           </defs>
 
           {/* Borde exterior acanalado de la moneda de 1 Sol */}
-          <circle cx="50" cy="50" r="47" fill="url(#solRimGrad)" filter="url(#glow)" />
+          <circle cx="50" cy="50" r="47" fill="url(#solRimGrad)" />
           <circle cx="50" cy="50" r="43" fill="url(#solGoldGrad)" stroke="#78350F" strokeWidth="1.5" />
           <circle cx="50" cy="50" r="39" fill="none" stroke="#FEF3C7" strokeWidth="1" strokeDasharray="2,2" />
 
