@@ -2871,18 +2871,55 @@
     justify-content: space-between;
   }
 
-  /* 2. Espaciado general y ajustes de ancho en celular */
-  .hero-vendesuenos-container,
+  /* 2. Espaciado general y prevención de desbordes en celular */
+  .vendesuenos-app {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+  .section-container,
+  .hero-left-col,
+  .hero-right-col,
+  .dynamics-two-cols-grid,
+  .dynamics-two-cols-grid > *,
+  .dynamic-box-card,
+  .mobile-carousel-shell,
+  .weekly-content-col,
+  .vendor-card-body,
+  .product-card-content,
+  .story-card-content,
+  .footer-top-grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-vendesuenos-container {
+    margin: 16px auto 32px;
+    padding: 0 16px;
+  }
   .about-vendesuenos-section,
   .catalog-vendesuenos-section,
   .vendors-vendesuenos-section,
   .dynamics-vendesuenos-section,
   .stories-tips-vendesuenos-section,
   .map-vendesuenos-section {
-    padding: 48px 16px;
+    padding: 44px 16px;
+  }
+  .about-main-title,
+  .section-title-large {
+    font-size: 1.72rem;
+    line-height: 1.2;
+  }
+  .section-lead-subtitle,
+  .about-lead-paragraph,
+  .hero-description-text {
+    font-size: 0.98rem;
+  }
+  .hero-grid {
+    gap: 24px;
   }
   .hero-main-title {
-    font-size: 2.2rem;
+    font-size: 2.15rem;
   }
   .hero-cta-buttons {
     flex-direction: column;
@@ -2892,6 +2929,7 @@
   .btn-hero-buyer {
     width: 100%;
     justify-content: center;
+    padding: 13px 20px;
   }
   .hero-quick-stats {
     flex-wrap: wrap;
@@ -2900,37 +2938,291 @@
   .quick-stat-divider {
     display: none;
   }
+  .hero-image-scene {
+    height: 250px;
+  }
+  .hero-card-bottom-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  /* Catálogo y Vendedores en celular */
+  .catalog-toolbar {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .filter-pill-item {
+    padding: 7px 13px;
+    font-size: 0.82rem;
+  }
   .catalog-search-box {
     min-width: 0;
     width: 100%;
   }
-  .roulette-wheel-wrapper {
-    width: 256px;
-    height: 256px;
-  }
-  .roulette-slice {
-    font-size: 0.66rem;
-    padding-right: 10px;
-  }
-  .loreto-impact-strip {
+  .product-actions-bar {
     flex-direction: column;
-    gap: 20px;
+    align-items: stretch;
+    gap: 8px;
   }
-  .impact-divider {
-    display: none;
+  .vendor-card-body {
+    padding: 44px 16px 18px;
+  }
+  .vendor-info-box {
+    padding: 12px;
+  }
+  .payment-tags-list {
+    flex-wrap: wrap;
+  }
+  .vendor-card-footer-buttons {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-contact-vendor-wa,
+  .btn-read-full-story {
+    flex: 1 1 100%;
+    text-align: center;
+    padding: 11px 14px;
+  }
+
+  /* Mapa en celular */
+  .iquitos-map-canvas-area {
+    height: 360px;
+    border-radius: 18px;
+  }
+  .landmark-tag {
+    font-size: 0.66rem;
+    padding: 3px 8px;
+  }
+  .pin-title-label {
+    font-size: 0.64rem;
+  }
+  .map-legend-box {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 10px;
+    font-size: 0.7rem;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+  .tourist-locator-bar {
+    padding: 14px;
+  }
+  .tourist-locator-controls,
+  .tourist-spot-select,
+  .btn-pick-map-location,
+  .btn-gps-locate {
+    width: 100%;
+    text-align: center;
   }
   .map-selected-vendor-card {
     position: static;
     width: 100%;
     margin-top: 16px;
+    padding: 18px 16px;
+  }
+  .selected-card-footer {
+    flex-direction: column;
+  }
+
+  /* Dinámicas: Producto de la Semana, Ruleta, Quiz, Muro de Apoyo y Encuesta Comunitaria */
+  .weekly-star-card {
+    border-radius: 18px;
+  }
+  .weekly-media-col {
+    min-height: 220px;
+  }
+  .weekly-content-col {
+    padding: 20px 16px;
+  }
+  .weekly-product-title {
+    font-size: 1.45rem;
+  }
+  .weekly-pricing-box {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .weekly-current-price {
+    font-size: 1.7rem;
+  }
+  .weekly-card-meta {
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .btn-weekly-order-wa {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 0.92rem;
+    text-align: center;
+  }
+
+  .dynamics-two-cols-grid {
+    gap: 20px;
+  }
+  .dynamics-two-cols-grid.mt-8 {
+    margin-top: 28px;
+  }
+  .dynamic-box-card {
+    padding: 20px 16px;
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .dynamic-box-header {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .dynamic-box-header.flex-between {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .flex-header-info {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .box-icon {
+    font-size: 1.7rem;
+    flex-shrink: 0;
+  }
+  .dynamic-box-title {
+    font-size: 1.18rem;
+  }
+  .dynamic-box-desc {
+    font-size: 0.86rem;
+  }
+
+  .roulette-wheel-wrapper {
+    width: 248px;
+    height: 248px;
+  }
+  .roulette-slice {
+    font-size: 0.64rem;
+    padding-right: 10px;
+  }
+  .craving-chip {
+    padding: 10px 14px;
+    font-size: 0.88rem;
+  }
+  .match-actions {
+    flex-direction: column;
+  }
+
+  /* Muro de Apoyo en celular */
+  .btn-open-note-form {
+    width: 100%;
+    text-align: center;
+    padding: 10px 16px;
+  }
+  .note-creation-form {
+    padding: 14px;
+  }
+  .form-row-inputs {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .note-color-picker-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .btn-submit-note {
+    width: 100%;
+    padding: 10px 14px;
+  }
+  .note-footer-meta {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Encuesta Comunitaria en celular */
+  .poll-content-card {
+    padding: 16px 14px;
+    border-radius: 14px;
+  }
+  .poll-question-title {
+    font-size: 1.06rem;
+    line-height: 1.35;
+  }
+  .poll-total-votes {
+    margin-bottom: 14px;
+  }
+  .poll-options-list {
+    gap: 10px;
+  }
+  .poll-option-item {
+    padding: 12px 14px;
+  }
+  .poll-option-header {
+    font-size: 0.88rem;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .option-label {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .option-percentage-tag {
+    flex-shrink: 0;
+  }
+
+  /* Historias, Consejos, Impacto, Footer y Modales en celular */
+  .loreto-impact-strip {
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px 16px;
+  }
+  .impact-number {
+    font-size: 1.7rem;
+  }
+  .impact-divider {
+    display: none;
+  }
+  .tips-tabs-switcher {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .tips-tab-btn {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 0.88rem;
+  }
+  .story-card-content {
+    padding: 18px 16px;
+  }
+  .tip-box-card {
+    padding: 20px 16px;
+  }
+  .vendesuenos-footer {
+    padding: 44px 16px 24px;
   }
   .footer-top-grid {
     grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 32px;
+  }
+  .modal-login-card,
+  .modal-story-card,
+  .modal-profile-card {
+    padding: 24px 16px;
+    border-radius: 20px;
+  }
+  .vendesuenos-floating-toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
   }
 
   /* 3. Cards repetitivos en carrusel horizontal (scroll-snap) */
   .mobile-carousel-shell {
     position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
   .pillars-cards-grid.mobile-carousel-track,
   .products-grid-container.mobile-carousel-track,
@@ -2942,6 +3234,8 @@
     flex-direction: row;
     flex-wrap: nowrap;
     gap: 14px;
+    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
     overflow-y: visible;
     max-height: none;
@@ -2962,12 +3256,19 @@
 
   .pillars-cards-grid.mobile-carousel-track > .pillar-feature-card,
   .products-grid-container.mobile-carousel-track > .product-item-card,
-  .sticky-notes-mosaic.mobile-carousel-track > .sticky-note-card,
   .stories-cards-showcase.mobile-carousel-track > .story-showcase-card,
   .tips-cards-grid.mobile-carousel-track > .tip-box-card {
     flex: 0 0 84%;
     min-width: 84%;
     max-width: 84%;
+    scroll-snap-align: start;
+  }
+  .sticky-notes-mosaic.mobile-carousel-track > .sticky-note-card {
+    flex: 0 0 86%;
+    min-width: 86%;
+    max-width: 86%;
+    padding: 16px 14px;
+    overflow-wrap: break-word;
     scroll-snap-align: start;
   }
   .vendors-profiles-grid.mobile-carousel-track > .vendor-profile-card {
